@@ -38,7 +38,7 @@
                                 <a href="{{ route('admin.posts.edit', $post) }}" class="text-xs btn btn-green">
                                     Edit post
                                 </a>
-                                <form action="{{ route('admin.posts.destroy', $post) }}" method="POST"
+                                <form action="{{ route('admin.posts.destroy', $post->id) }}" method="POST"
                                     class="btn btn-red delete-form">
                                     @csrf
                                     @method('DELETE')

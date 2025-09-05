@@ -22,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 //*Defino que todas las rutas del archivo admin.php tendran el nombre 'admin.'
                 ->name('admin.')
                 ->group(base_path('routes/admin.php'));
+
+            //! Rutas móviles
+            // Route::group(base_path('routes/movil.php'));
+            // Rutas móviles
+            require base_path('routes/movil.php');
         }
     )
     ->withMiddleware(function (Middleware $middleware) {
@@ -29,6 +34,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // $middleware->alias([
         //     'admin' => IsAdmin::class,
         // ]);
+        //! Voy a agregar el middleware para mis rutas de mi aplicación movil.
+        $middleware->alias([
+            'auth:sanctum' => \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

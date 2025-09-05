@@ -10,6 +10,8 @@ use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+use function Pest\Laravel\post;
+
 class PostController extends Controller
 {
     /**
@@ -106,8 +108,23 @@ class PostController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Post $post)
+    public function destroy(String $id)
     {
-        //
+        $postToDelete = Post::find($id);
+        if ($postToDelete == null) {
+            session()->flash('swal', [
+                'title' => 'Post Inexistente',
+                'text' => 'Este post ya ha sido eliminado o actualizado.',
+                'icon' => 'success'
+            ]);
+            return redirect()->route('admin.posts.index');
+        }
+        $postToDelete->delete();
+        session()->flash('swal', [
+            'title' => 'Post eliminado',
+            'text' => 'El post se ha eliminado correctamente.',
+            'icon' => 'success'
+        ]);
+        return redirect()->route('admin.posts.index');
     }
 }
